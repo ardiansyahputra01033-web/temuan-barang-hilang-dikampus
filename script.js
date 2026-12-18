@@ -4,6 +4,19 @@ let reports = read(KEYS.reports, []);
 let currentUser = read(KEYS.session, null);
 let toastTimer;
 
+function updateCurrentReportTime() {
+  const clock = $("currentReportTime");
+  if (!clock) return;
+  clock.textContent = new Date().toLocaleTimeString("id-ID", {
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: false
+  });
+}
+updateCurrentReportTime();
+setInterval(updateCurrentReportTime, 1000);
+
 function read(key, fallback) {
   try { const value = localStorage.getItem(key); return value ? JSON.parse(value) : fallback; }
   catch { return fallback; }
@@ -114,6 +127,14 @@ function dateDisplay(date) {
   const parsed = new Date(date + "T00:00:00");
   return Number.isNaN(parsed.getTime()) ? escapeHTML(date) : parsed.toLocaleDateString("id-ID", { day:"2-digit", month:"short", year:"numeric" });
 }
+function reportCreatedDisplay(createdAt) {
+  if (!createdAt) return "-";
+  const parsed = new Date(createdAt);
+  if (Number.isNaN(parsed.getTime())) return "-";
+  const date = parsed.toLocaleDateString("id-ID", { day:"2-digit", month:"short", year:"numeric" });
+  const time = parsed.toLocaleTimeString("id-ID", { hour:"2-digit", minute:"2-digit", second:"2-digit", hour12:false });
+  return `<div class="item-cell"><strong>${escapeHTML(date)}</strong><small>Jam ${escapeHTML(time)}</small></div>`;
+}
 function sortedReports() {
   return [...reports].sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
 }
@@ -127,7 +148,7 @@ function renderAll() {
   $("foundCount").textContent = found;
   $("doneCount").textContent = done;
   const latest = sortedReports().slice(0, 5);
-  $("recentRows").innerHTML = latest.map(r => `<tr><td><div class="item-cell"><strong>${escapeHTML(r.name)}</strong><small>${escapeHTML(r.description || "Tidak ada deskripsi")}</small></div></td><td><span class="type-label">${r.type === "Hilang" ? "Barang hilang" : "Barang temuan"}</span></td><td>${escapeHTML(r.location)}</td><td>${dateDisplay(r.date)}</td><td>${statusBadge(r.status)}</td></tr>`).join("");
+  $("recentRows").innerHTML = latest.map(r => `<tr><td><div class="item-cell"><strong>${escapeHTML(r.name)}</strong><small>${escapeHTML(r.description || "Tidak ada deskripsi")}</small></div></td><td><span class="type-label">${r.type === "Hilang" ? "Barang hilang" : "Barang temuan"}</span></td><td>${escapeHTML(r.location)}</td><td>${dateDisplay(r.date)}</td><td>${reportCreatedDisplay(r.createdAt)}</td><td>${statusBadge(r.status)}</td></tr>`).join("");
   $("recentEmpty").classList.toggle("hidden", latest.length > 0);
   renderData();
   renderReports();
@@ -144,7 +165,7 @@ function renderData() {
   $("dataRows").innerHTML = filtered.map(r => `<tr>
     <td><div class="item-cell"><strong>${escapeHTML(r.name)}</strong><small>${escapeHTML(r.description || "Tidak ada deskripsi")}</small></div></td>
     <td><span class="type-label">${r.type === "Hilang" ? "Barang hilang" : "Barang temuan"}</span></td>
-    <td>${escapeHTML(r.location)}</td><td>${dateDisplay(r.date)}</td><td>${statusBadge(r.status)}</td>
+    <td>${escapeHTML(r.location)}</td><td>${dateDisplay(r.date)}</td><td>${reportCreatedDisplay(r.createdAt)}</td><td>${statusBadge(r.status)}</td>
     <td><div class="action-group"><button class="mini-btn" data-edit="${escapeHTML(r.id)}">Edit</button><button class="mini-btn delete" data-delete="${escapeHTML(r.id)}">Hapus</button></div></td>
   </tr>`).join("");
   $("dataEmpty").classList.toggle("hidden", filtered.length > 0);
@@ -160,7 +181,7 @@ function renderReports() {
   $("reportLost").textContent = lost;
   $("reportFound").textContent = found;
   $("reportDone").textContent = done;
-  $("reportRows").innerHTML = sortedReports().map((r, i) => `<tr><td>${i + 1}</td><td><strong>${escapeHTML(r.name)}</strong></td><td>${r.type === "Hilang" ? "Barang hilang" : "Barang temuan"}</td><td>${escapeHTML(r.reporter)}</td><td>${statusBadge(r.status)}</td><td>${escapeHTML(r.location)}</td></tr>`).join("");
+  $("reportRows").innerHTML = sortedReports().map((r, i) => `<tr><td>${i + 1}</td><td><strong>${escapeHTML(r.name)}</strong></td><td>${r.type === "Hilang" ? "Barang hilang" : "Barang temuan"}</td><td>${escapeHTML(r.reporter)}</td><td>${reportCreatedDisplay(r.createdAt)}</td><td>${statusBadge(r.status)}</td><td>${escapeHTML(r.location)}</td></tr>`).join("");
   $("reportEmpty").classList.toggle("hidden", reports.length > 0);
 }
 

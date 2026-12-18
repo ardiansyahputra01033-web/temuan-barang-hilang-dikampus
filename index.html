@@ -85,7 +85,7 @@
         </div>
         <div class="content-card">
           <div class="section-heading"><div><h2>Laporan terbaru</h2><p class="muted">Lima laporan terakhir yang ditambahkan.</p></div><button class="text-button" data-goto="data">Lihat semua →</button></div>
-          <div class="table-wrap"><table><thead><tr><th>Barang</th><th>Jenis</th><th>Lokasi</th><th>Tanggal</th><th>Status</th></tr></thead><tbody id="recentRows"></tbody></table></div>
+          <div class="table-wrap"><table><thead><tr><th>Barang</th><th>Jenis</th><th>Lokasi</th><th>Tanggal kejadian</th><th>Waktu dilaporkan</th><th>Status</th></tr></thead><tbody id="recentRows"></tbody></table></div>
           <div id="recentEmpty" class="empty-state"><div class="empty-icon">▤</div><strong>Belum ada laporan</strong><p>Tambahkan laporan pertama untuk mulai menggunakan aplikasi.</p><button class="btn primary" id="emptyAdd">Tambah laporan</button></div>
         </div>
       </section>
@@ -101,7 +101,7 @@
             <select id="typeFilter" aria-label="Filter jenis"><option value="">Semua jenis</option><option value="Hilang">Barang hilang</option><option value="Temuan">Barang temuan</option></select>
             <select id="statusFilter" aria-label="Filter status"><option value="">Semua status</option><option value="Menunggu">Menunggu</option><option value="Ditemukan">Ditemukan</option><option value="Selesai">Selesai</option></select>
           </div>
-          <div class="table-wrap"><table><thead><tr><th>Barang & deskripsi</th><th>Jenis</th><th>Lokasi</th><th>Tanggal</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="dataRows"></tbody></table></div>
+          <div class="table-wrap"><table><thead><tr><th>Barang & deskripsi</th><th>Jenis</th><th>Lokasi</th><th>Tanggal kejadian</th><th>Waktu dilaporkan</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="dataRows"></tbody></table></div>
           <div id="dataEmpty" class="empty-state hidden"><div class="empty-icon">⌕</div><strong>Data tidak ditemukan</strong><p>Coba ubah kata kunci atau filter pencarian.</p></div>
           <div class="table-foot" id="tableFoot">Menampilkan 0 laporan</div>
         </div>
@@ -120,7 +120,7 @@
         </div>
         <div class="content-card">
           <div class="section-heading"><div><h2>Daftar rekap</h2><p class="muted">Data ini mengikuti seluruh laporan yang tersimpan.</p></div></div>
-          <div class="table-wrap"><table><thead><tr><th>No.</th><th>Nama barang</th><th>Jenis</th><th>Pelapor</th><th>Status</th><th>Lokasi</th></tr></thead><tbody id="reportRows"></tbody></table></div>
+          <div class="table-wrap"><table><thead><tr><th>No.</th><th>Nama barang</th><th>Jenis</th><th>Pelapor</th><th>Waktu dilaporkan</th><th>Status</th><th>Lokasi</th></tr></thead><tbody id="reportRows"></tbody></table></div>
           <div id="reportEmpty" class="empty-state"><strong>Belum ada data rekap</strong><p>Data akan tampil setelah laporan dibuat.</p></div>
         </div>
       </section>
@@ -138,6 +138,7 @@
           <div class="field"><label for="itemStatus">Status *</label><select id="itemStatus" required><option value="Menunggu">Menunggu</option><option value="Ditemukan">Ditemukan</option><option value="Selesai">Selesai</option></select></div>
           <div class="field"><label for="itemLocation">Lokasi *</label><input id="itemLocation" required placeholder="Contoh: Gedung A, lantai 2"></div>
           <div class="field"><label for="itemDate">Tanggal kejadian *</label><input id="itemDate" type="date" required></div>
+          <div class="field full-field"><label>Jam saat ini (real-time)</label><output id="currentReportTime" class="live-time" aria-live="off"></output><small class="field-hint">Waktu laporan akan disimpan saat tombol Simpan ditekan.</small></div>
           <div class="field full-field"><label for="reporterName">Nama pelapor *</label><input id="reporterName" required placeholder="Nama mahasiswa / petugas"></div>
           <div class="field full-field"><label for="itemDescription">Deskripsi tambahan</label><textarea id="itemDescription" rows="3" placeholder="Warna, ciri khusus, atau informasi lain..."></textarea></div>
         </div>
